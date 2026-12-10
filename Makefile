@@ -55,8 +55,9 @@ backfill: ## Vários meses em sequência: make backfill INICIO=2023-01 FIM=2024-
 dag-backfill: ## Backfill pelo Airflow (aparece na UI): make dag-backfill INICIO=2023-01 FIM=2024-12
 	@test -n "$(INICIO)" -a -n "$(FIM)" || (echo "Uso: make dag-backfill INICIO=2023-01 FIM=2024-12" && exit 1)
 	$(COMPOSE) exec -T $(SERVICO) airflow dags unpause radar_voos_mensal
-	$(COMPOSE) exec -T $(SERVICO) airflow backfill create --dag-id radar_voos_mensal \
-		--from-date $(INICIO)-01 --to-date $(FIM)-01 --max-active-runs 1
+	@# --to-date é exclusivo do fim do intervalo: usa o 1º dia do mês seguinte a FIM.
+	$(COMPOSE) exec -T $(SERVICO) bash -c 'airflow backfill create --dag-id radar_voos_mensal \
+		--from-date $(INICIO)-01 --to-date "$$(date -d "$(FIM)-01 +1 month" +%F)"' 
 
 test: ## Lint + testes (sem internet, usa tests/fixtures)
 	$(RUN) -m ruff check .

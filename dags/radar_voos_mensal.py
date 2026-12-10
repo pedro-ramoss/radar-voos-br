@@ -20,6 +20,10 @@ from airflow.sdk import CronDataIntervalTimetable, Param, PokeReturnValue, dag, 
 
 logger = logging.getLogger(__name__)
 
+# ...e as tasks que escrevem no Delta passam por um pool de 1 slot (criado no airflow-init),
+# evitando MERGEs concorrentes na mesma tabela.
+POOL_SPARK = "spark_delta"
+
 PADRAO_TASK = {
     "owner": "radar-voos-br",
     "retries": 2,
@@ -47,8 +51,8 @@ def _rodar(etapa: str, referencia: dict[str, int]):
     # Sem catchup automático: o histórico é carregado sob demanda com backfill,
     # evitando disparar dezenas de execuções ao subir o ambiente pela primeira vez.
     catchup=False,
-    # Delta não lida bem com MERGEs concorrentes na mesma tabela: um mês por vez.
-    max_active_runs=1,
+    # O sensor pode esperar dias pela ANAC sem travar backfills de outros meses...
+    max_active_runs=3,
     default_args=PADRAO_TASK,
     params={
         "mes_referencia": Param(
@@ -89,23 +93,23 @@ def radar_voos_mensal():
     def baixar(referencia: dict[str, int]) -> dict:
         return _rodar("ingestao", referencia)
 
-    @task
+    @task(pool=POOL_SPARK)
     def bronze(referencia: dict[str, int]) -> int:
         return _rodar("bronze", referencia)
 
-    @task
+    @task(pool=POOL_SPARK)
     def silver(referencia: dict[str, int]) -> dict:
         return _rodar("silver", referencia)
 
-    @task
+    @task(pool=POOL_SPARK)
     def checar_silver(referencia: dict[str, int]) -> str:
         return _rodar("checar_silver", referencia)
 
-    @task
+    @task(pool=POOL_SPARK)
     def gold(referencia: dict[str, int]) -> dict:
         return _rodar("gold", referencia)
 
-    @task
+    @task(pool=POOL_SPARK)
     def checar_gold(referencia: dict[str, int]) -> str:
         return _rodar("checar_gold", referencia)
 
