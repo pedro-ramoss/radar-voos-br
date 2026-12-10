@@ -158,14 +158,16 @@ def grafico_companhias(pont: pd.DataFrame, saida: Path) -> dict:
     df = df[df["empresa_sigla"].isin(selecionadas)].copy()
     ax.set_xlim(0, 100)
     ax.set_xlabel("% dos voos programados")
-    ax.set_title("Pontualidade das maiores companhias", pad=26)
+    ax.set_title("Pontualidade das maiores companhias que voam no Brasil", pad=26)
     ax.legend(ncols=3, loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False, fontsize=9)
     ax.grid(axis="x", color=GRADE)
     ax.set_axisbelow(True)
     _rodape(
         fig,
         f"Fonte: ANAC/VRA, meses: {_periodo(pont)}. Companhias com ≥ "
-        f"{MIN_VOOS_COMPANHIA} voos em algum dos anos. A Avianca Brasil parou de voar em 2019.",
+        f"{MIN_VOOS_COMPANHIA} voos em algum dos anos, incluindo\n"
+        "estrangeiras (voos internacionais operados no Brasil). "
+        "A Avianca Brasil parou de voar em 2019.",
     )
     fig.savefig(saida / "01_pontualidade_companhias.png")
     plt.close(fig)
