@@ -64,6 +64,7 @@ services:
       - |
         mkdir -p /opt/radar/data
         airflow db migrate
+        airflow pools set spark_delta 1 "Serializa as tasks que escrevem no Delta Lake"
         airflow version
     user: "0:0"
 
