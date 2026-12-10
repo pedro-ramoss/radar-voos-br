@@ -68,34 +68,75 @@ def _rodape(fig: plt.Figure, texto: str) -> None:
     fig.text(0.01, -0.02, texto, fontsize=8, color=TEXTO_2, ha="left")
 
 
+# Nomes comerciais para o leitor (o VRA traz o código ICAO e a razão social).
+NOMES_COMPANHIAS = {
+    "ACN": "Azul Conecta",
+    "ARG": "Aerolíneas Argentinas",
+    "AZU": "Azul",
+    "GLO": "Gol",
+    "ONE": "Avianca Brasil",
+    "TAM": "LATAM",
+}
+
+
 def grafico_companhias(pont: pd.DataFrame, saida: Path) -> dict:
     df = _taxas(pont, ["ano", "empresa_sigla"])
     nomes = pont.groupby("empresa_sigla")["empresa_nome"].max()
-    df = df[df["voos_programados"] >= MIN_VOOS_COMPANHIA].copy()
-    df["rotulo"] = df["empresa_sigla"] + " · " + df["ano"].astype(str)
-    df = df.sort_values(["empresa_sigla", "ano"], ascending=[False, False])
-    fig, ax = plt.subplots(figsize=(9, 0.42 * len(df) + 1.4))
-    esquerda = pd.Series(0.0, index=df.index)
-    for coluna, cor, nome in [
+    selecionadas = (
+        df[df["voos_programados"] >= MIN_VOOS_COMPANHIA]
+        .groupby("empresa_sigla")["voos_programados"]
+        .sum()
+        .sort_values(ascending=False)
+        .index
+    )
+    anos = sorted(df["ano"].unique())
+    linhas, rotulos, posicoes, y = [], [], [], 0.0
+    for sigla in selecionadas:
+        nome = NOMES_COMPANHIAS.get(sigla, str(nomes.get(sigla, sigla)).title())
+        for ano in anos:
+            achado = df[(df["empresa_sigla"] == sigla) & (df["ano"] == ano)]
+            linhas.append(achado.iloc[0] if len(achado) else None)
+            rotulos.append(f"{nome} · {ano}")
+            posicoes.append(y)
+            y += 0.85
+        y += 0.6  # espaço entre companhias
+    fig, ax = plt.subplots(figsize=(9, 0.36 * len(posicoes) + 1.6))
+    presentes = [
+        (pos, linha) for pos, linha in zip(posicoes, linhas, strict=True) if linha is not None
+    ]
+    esquerda = [0.0] * len(presentes)
+    for coluna, cor, legenda in [
         ("pct_no_horario", AZUL, "No horário"),
         ("pct_atrasado", LARANJA, "Atrasado (> 15 min)"),
         ("pct_cancelado", VERMELHO, "Cancelado"),
     ]:
+        larguras = [linha[coluna] for _, linha in presentes]
         ax.barh(
-            df["rotulo"],
-            df[coluna],
+            [pos for pos, _ in presentes],
+            larguras,
             left=esquerda,
             color=cor,
-            label=nome,
+            label=legenda,
             edgecolor="white",
             linewidth=1.5,
             height=0.7,
         )
-        esquerda += df[coluna]
-    for y, (_, linha) in enumerate(df.iterrows()):
+        esquerda = [e + w for e, w in zip(esquerda, larguras, strict=True)]
+    for pos, linha in zip(posicoes, linhas, strict=True):
+        if linha is None:
+            ax.text(
+                1,
+                pos,
+                "sem voos regulares no período",
+                va="center",
+                color=TEXTO_2,
+                fontsize=8,
+                style="italic",
+            )
+            continue
         ax.text(
             linha["pct_no_horario"] - 1,
-            y,
+            pos,
             f"{linha['pct_no_horario']:.1f}%",
             va="center",
             ha="right",
@@ -105,13 +146,16 @@ def grafico_companhias(pont: pd.DataFrame, saida: Path) -> dict:
         )
         ax.text(
             101,
-            y,
+            pos,
             f"{linha['pct_atrasado']:.1f}% atr. · {linha['pct_cancelado']:.1f}% canc.",
             va="center",
             ha="left",
             color=TEXTO_2,
             fontsize=8,
         )
+    ax.set_yticks(posicoes, rotulos)
+    ax.invert_yaxis()
+    df = df[df["empresa_sigla"].isin(selecionadas)].copy()
     ax.set_xlim(0, 100)
     ax.set_xlabel("% dos voos programados")
     ax.set_title("Pontualidade das maiores companhias", pad=26)
@@ -121,7 +165,7 @@ def grafico_companhias(pont: pd.DataFrame, saida: Path) -> dict:
     _rodape(
         fig,
         f"Fonte: ANAC/VRA, meses: {_periodo(pont)}. Companhias com ≥ "
-        f"{MIN_VOOS_COMPANHIA} voos no ano.",
+        f"{MIN_VOOS_COMPANHIA} voos em algum dos anos. A Avianca Brasil parou de voar em 2019.",
     )
     fig.savefig(saida / "01_pontualidade_companhias.png")
     plt.close(fig)
