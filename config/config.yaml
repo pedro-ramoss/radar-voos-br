@@ -1,0 +1,46 @@
+# Configuração central do Radar Voos BR.
+# Qualquer chave pode ser sobrescrita por variável de ambiente (ver .env.example).
+
+fonte:
+  # Diretório público da ANAC (SIROS) com os CSVs mensais do VRA.
+  url_template: "https://siros.anac.gov.br/siros/registros/diversos/vra/{ano}/VRA_{ano}_{mes:02d}.csv"
+  # Arquivos de 2000 a 2009 usam outro padrão de nome (VRA_20051.csv).
+  url_template_legado: "https://siros.anac.gov.br/siros/registros/diversos/vra/{ano}/VRA_{ano}{mes}.csv"
+  ano_inicio_template_atual: 2010
+  user_agent: "radar-voos-br/1.0 (+pipeline de dados abertos)"
+  timeout_segundos: 120
+  tentativas: 5
+  backoff_segundos: 2
+  tamanho_minimo_bytes: 100000
+
+caminhos:
+  # Relativos à raiz do projeto, a menos que RADAR_DATA_DIR seja definido.
+  data_dir: "data"
+  landing: "landing"
+  lake: "lake"
+  qualidade: "qualidade"
+
+spark:
+  master: "local[*]"
+  app_name: "radar-voos-br"
+  driver_memory: "4g"
+  shuffle_partitions: 8
+  timezone: "UTC"
+
+regras:
+  # Critério da ANAC: atraso acima de 15 minutos.
+  limite_atraso_min: 15
+  # Atrasos fora desta faixa são tratados como erro de digitação na fonte.
+  atraso_minimo_plausivel_min: -720
+  atraso_maximo_plausivel_min: 2880
+
+qualidade:
+  # Acima deste percentual de quarentena a execução é marcada como alerta (não crítica).
+  max_pct_quarentena_alerta: 5.0
+  # Acima deste percentual a checagem é crítica e falha a task.
+  max_pct_quarentena_critico: 20.0
+  min_linhas_bronze: 1000
+
+gold:
+  # Rankings percentuais só consideram aeroportos/rotas com pelo menos este volume no mês.
+  min_voos_ranking: 300

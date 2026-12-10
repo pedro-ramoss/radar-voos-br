@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radar-voos-br"
+version = "1.0.0"
+description = "Lakehouse de voos regulares do Brasil (VRA/ANAC) com PySpark, Delta Lake e Airflow"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "pyspark==4.2.0",
+    "delta-spark==4.4.1",
+    "requests>=2.32,<3",
+    "pyyaml>=6,<7",
+    "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+analise = ["matplotlib>=3.9,<4", "pandas>=2.2,<3", "pyarrow>=17"]
+dev = ["pytest>=8,<9", "ruff>=0.8"]
+
+[project.scripts]
+radar-voos = "radar_voos.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "dags", "analysis"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "C4", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "N812", "N818"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning"]

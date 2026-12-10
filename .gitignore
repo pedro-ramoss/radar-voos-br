@@ -1,0 +1,31 @@
+# Dados (nunca versionar; as amostras de teste ficam em tests/fixtures)
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ambiente
+.env
+
+# Airflow local
+logs/
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
+
+# Editores / ferramentas
+.idea/
+.vscode/
+.DS_Store
