@@ -57,7 +57,7 @@ Antes de escrever o parser, baixei e inspecionei arquivos de vários anos (2005,
 Pré-requisitos: Docker com Compose v2 e `make`. Para rodar fora do Docker: Python 3.11 e Java 17+.
 
 ```bash
-git clone https://github.com/<seu-usuario>/radar-voos-br.git
+git clone https://github.com/pedro-ramoss/radar-voos-br.git
 ```
 
 ```bash
