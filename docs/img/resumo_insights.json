@@ -1,0 +1,568 @@
+{
+  "companhias": [
+    {
+      "ano": 2025,
+      "empresa_sigla": "TAM",
+      "voos_programados": 67627,
+      "realizados": 66485,
+      "atrasados": 9791,
+      "cancelados": 1142,
+      "pct_atrasado": 14.48,
+      "pct_cancelado": 1.69,
+      "pct_no_horario": 83.83,
+      "rotulo": "TAM · 2025",
+      "empresa_nome": "TAM LINHAS AÉREAS S.A."
+    },
+    {
+      "ano": 2019,
+      "empresa_sigla": "TAM",
+      "voos_programados": 59304,
+      "realizados": 58497,
+      "atrasados": 7528,
+      "cancelados": 807,
+      "pct_atrasado": 12.69,
+      "pct_cancelado": 1.36,
+      "pct_no_horario": 85.95,
+      "rotulo": "TAM · 2019",
+      "empresa_nome": "TAM LINHAS AÉREAS S.A."
+    },
+    {
+      "ano": 2019,
+      "empresa_sigla": "ONE",
+      "voos_programados": 22147,
+      "realizados": 21821,
+      "atrasados": 5118,
+      "cancelados": 326,
+      "pct_atrasado": 23.11,
+      "pct_cancelado": 1.47,
+      "pct_no_horario": 75.42,
+      "rotulo": "ONE · 2019",
+      "empresa_nome": "OCEANAIR LINHAS AÉREAS S.A. (AVIANCA)"
+    },
+    {
+      "ano": 2025,
+      "empresa_sigla": "GLO",
+      "voos_programados": 58165,
+      "realizados": 57643,
+      "atrasados": 6062,
+      "cancelados": 522,
+      "pct_atrasado": 10.42,
+      "pct_cancelado": 0.9,
+      "pct_no_horario": 88.68,
+      "rotulo": "GLO · 2025",
+      "empresa_nome": "GOL LINHAS AÉREAS S.A. (EX- VRG LINHAS AÉREAS S.A.)"
+    },
+    {
+      "ano": 2019,
+      "empresa_sigla": "GLO",
+      "voos_programados": 65638,
+      "realizados": 64459,
+      "atrasados": 14587,
+      "cancelados": 1179,
+      "pct_atrasado": 22.22,
+      "pct_cancelado": 1.8,
+      "pct_no_horario": 75.98,
+      "rotulo": "GLO · 2019",
+      "empresa_nome": "GOL LINHAS AÉREAS S.A. (EX- VRG LINHAS AÉREAS S.A.)"
+    },
+    {
+      "ano": 2025,
+      "empresa_sigla": "AZU",
+      "voos_programados": 75396,
+      "realizados": 73506,
+      "atrasados": 11594,
+      "cancelados": 1890,
+      "pct_atrasado": 15.38,
+      "pct_cancelado": 2.51,
+      "pct_no_horario": 82.12,
+      "rotulo": "AZU · 2025",
+      "empresa_nome": "AZUL LINHAS AÉREAS BRASILEIRAS S/A"
+    },
+    {
+      "ano": 2019,
+      "empresa_sigla": "AZU",
+      "voos_programados": 71768,
+      "realizados": 70351,
+      "atrasados": 8741,
+      "cancelados": 1417,
+      "pct_atrasado": 12.18,
+      "pct_cancelado": 1.97,
+      "pct_no_horario": 85.85,
+      "rotulo": "AZU · 2019",
+      "empresa_nome": "AZUL LINHAS AÉREAS BRASILEIRAS S/A"
+    },
+    {
+      "ano": 2019,
+      "empresa_sigla": "ARG",
+      "voos_programados": 3038,
+      "realizados": 3020,
+      "atrasados": 183,
+      "cancelados": 18,
+      "pct_atrasado": 6.02,
+      "pct_cancelado": 0.59,
+      "pct_no_horario": 93.38,
+      "rotulo": "ARG · 2019",
+      "empresa_nome": "AEROLINEAS ARGENTINAS S/A"
+    },
+    {
+      "ano": 2025,
+      "empresa_sigla": "ACN",
+      "voos_programados": 4276,
+      "realizados": 3724,
+      "atrasados": 794,
+      "cancelados": 552,
+      "pct_atrasado": 18.57,
+      "pct_cancelado": 12.91,
+      "pct_no_horario": 68.52,
+      "rotulo": "ACN · 2025",
+      "empresa_nome": "AZUL CONECTA LTDA. (EX TWO TAXI AEREO LTDA)"
+    }
+  ],
+  "aeroportos": [
+    {
+      "icao": "SBGR",
+      "voos_programados": 70808,
+      "realizados": 69343,
+      "atrasados": 14670,
+      "cancelados": 1465,
+      "pct_atrasado": 20.72,
+      "pct_cancelado": 2.07,
+      "pct_no_horario": 77.21,
+      "cidade": "GUARULHOS",
+      "uf": "SP",
+      "rotulo": "SBGR · Guarulhos"
+    },
+    {
+      "icao": "SBSV",
+      "voos_programados": 15268,
+      "realizados": 15048,
+      "atrasados": 2561,
+      "cancelados": 220,
+      "pct_atrasado": 16.77,
+      "pct_cancelado": 1.44,
+      "pct_no_horario": 81.79,
+      "cidade": "SALVADOR",
+      "uf": "BA",
+      "rotulo": "SBSV · Salvador"
+    },
+    {
+      "icao": "SBGL",
+      "voos_programados": 26644,
+      "realizados": 26252,
+      "atrasados": 4447,
+      "cancelados": 392,
+      "pct_atrasado": 16.69,
+      "pct_cancelado": 1.47,
+      "pct_no_horario": 81.84,
+      "cidade": "RIO DE JANEIRO",
+      "uf": "RJ",
+      "rotulo": "SBGL · Rio De Janeiro"
+    },
+    {
+      "icao": "SBSP",
+      "voos_programados": 45658,
+      "realizados": 44857,
+      "atrasados": 7518,
+      "cancelados": 801,
+      "pct_atrasado": 16.47,
+      "pct_cancelado": 1.75,
+      "pct_no_horario": 81.78,
+      "cidade": "SÃO PAULO",
+      "uf": "SP",
+      "rotulo": "SBSP · São Paulo"
+    },
+    {
+      "icao": "SBEG",
+      "voos_programados": 7391,
+      "realizados": 6970,
+      "atrasados": 1216,
+      "cancelados": 421,
+      "pct_atrasado": 16.45,
+      "pct_cancelado": 5.7,
+      "pct_no_horario": 77.85,
+      "cidade": "MANAUS",
+      "uf": "AM",
+      "rotulo": "SBEG · Manaus"
+    },
+    {
+      "icao": "SBCF",
+      "voos_programados": 26957,
+      "realizados": 26449,
+      "atrasados": 4418,
+      "cancelados": 508,
+      "pct_atrasado": 16.39,
+      "pct_cancelado": 1.88,
+      "pct_no_horario": 81.73,
+      "cidade": "CONFINS",
+      "uf": "MG",
+      "rotulo": "SBCF · Confins"
+    },
+    {
+      "icao": "SBFL",
+      "voos_programados": 10130,
+      "realizados": 9841,
+      "atrasados": 1622,
+      "cancelados": 289,
+      "pct_atrasado": 16.01,
+      "pct_cancelado": 2.85,
+      "pct_no_horario": 81.14,
+      "cidade": "FLORIANÓPOLIS",
+      "uf": "SC",
+      "rotulo": "SBFL · Florianópolis"
+    },
+    {
+      "icao": "SBKP",
+      "voos_programados": 29553,
+      "realizados": 28621,
+      "atrasados": 4729,
+      "cancelados": 932,
+      "pct_atrasado": 16.0,
+      "pct_cancelado": 3.15,
+      "pct_no_horario": 80.84,
+      "cidade": "CAMPINAS",
+      "uf": "SP",
+      "rotulo": "SBKP · Campinas"
+    },
+    {
+      "icao": "SBJP",
+      "voos_programados": 3131,
+      "realizados": 3091,
+      "atrasados": 480,
+      "cancelados": 40,
+      "pct_atrasado": 15.33,
+      "pct_cancelado": 1.28,
+      "pct_no_horario": 83.39,
+      "cidade": "SANTA RITA",
+      "uf": "PB",
+      "rotulo": "SBJP · Santa Rita"
+    },
+    {
+      "icao": "SBRF",
+      "voos_programados": 19172,
+      "realizados": 18772,
+      "atrasados": 2861,
+      "cancelados": 400,
+      "pct_atrasado": 14.92,
+      "pct_cancelado": 2.09,
+      "pct_no_horario": 82.99,
+      "cidade": "RECIFE",
+      "uf": "PE",
+      "rotulo": "SBRF · Recife"
+    },
+    {
+      "icao": "SBFI",
+      "voos_programados": 4303,
+      "realizados": 4247,
+      "atrasados": 639,
+      "cancelados": 56,
+      "pct_atrasado": 14.85,
+      "pct_cancelado": 1.3,
+      "pct_no_horario": 83.85,
+      "cidade": "FOZ DO IGUAÇU",
+      "uf": "PR",
+      "rotulo": "SBFI · Foz Do Iguaçu"
+    },
+    {
+      "icao": "SBBE",
+      "voos_programados": 7569,
+      "realizados": 7424,
+      "atrasados": 1124,
+      "cancelados": 145,
+      "pct_atrasado": 14.85,
+      "pct_cancelado": 1.92,
+      "pct_no_horario": 83.23,
+      "cidade": "BELÉM",
+      "uf": "PA",
+      "rotulo": "SBBE · Belém"
+    },
+    {
+      "icao": "SBFZ",
+      "voos_programados": 11326,
+      "realizados": 11160,
+      "atrasados": 1655,
+      "cancelados": 166,
+      "pct_atrasado": 14.61,
+      "pct_cancelado": 1.47,
+      "pct_no_horario": 83.92,
+      "cidade": "FORTALEZA",
+      "uf": "CE",
+      "rotulo": "SBFZ · Fortaleza"
+    },
+    {
+      "icao": "SBSG",
+      "voos_programados": 4597,
+      "realizados": 4540,
+      "atrasados": 669,
+      "cancelados": 57,
+      "pct_atrasado": 14.55,
+      "pct_cancelado": 1.24,
+      "pct_no_horario": 84.21,
+      "cidade": "SÃO GONÇALO DO AMARANTE",
+      "uf": "RN",
+      "rotulo": "SBSG · São Gonçalo Do Amarante"
+    },
+    {
+      "icao": "SBSL",
+      "voos_programados": 3002,
+      "realizados": 2954,
+      "atrasados": 430,
+      "cancelados": 48,
+      "pct_atrasado": 14.32,
+      "pct_cancelado": 1.6,
+      "pct_no_horario": 84.08,
+      "cidade": "SÃO LUÍS",
+      "uf": "MA",
+      "rotulo": "SBSL · São Luís"
+    }
+  ],
+  "rotas": [
+    {
+      "rota": "SBSP-SBRJ",
+      "voos_programados": 9468,
+      "realizados": 9160,
+      "atrasados": 1516,
+      "cancelados": 308,
+      "pct_atrasado": 16.01,
+      "pct_cancelado": 3.25,
+      "pct_no_horario": 80.74
+    },
+    {
+      "rota": "SBRJ-SBSP",
+      "voos_programados": 9459,
+      "realizados": 9114,
+      "atrasados": 1293,
+      "cancelados": 345,
+      "pct_atrasado": 13.67,
+      "pct_cancelado": 3.65,
+      "pct_no_horario": 82.68
+    },
+    {
+      "rota": "SBBR-SBSP",
+      "voos_programados": 4208,
+      "realizados": 4118,
+      "atrasados": 467,
+      "cancelados": 90,
+      "pct_atrasado": 11.1,
+      "pct_cancelado": 2.14,
+      "pct_no_horario": 86.76
+    },
+    {
+      "rota": "SBSP-SBBR",
+      "voos_programados": 4187,
+      "realizados": 4154,
+      "atrasados": 760,
+      "cancelados": 33,
+      "pct_atrasado": 18.15,
+      "pct_cancelado": 0.79,
+      "pct_no_horario": 81.06
+    },
+    {
+      "rota": "SBCF-SBSP",
+      "voos_programados": 3834,
+      "realizados": 3738,
+      "atrasados": 491,
+      "cancelados": 96,
+      "pct_atrasado": 12.81,
+      "pct_cancelado": 2.5,
+      "pct_no_horario": 84.69
+    },
+    {
+      "rota": "SBSP-SBCF",
+      "voos_programados": 3792,
+      "realizados": 3716,
+      "atrasados": 612,
+      "cancelados": 76,
+      "pct_atrasado": 16.14,
+      "pct_cancelado": 2.0,
+      "pct_no_horario": 81.86
+    },
+    {
+      "rota": "SBPA-SBGR",
+      "voos_programados": 3687,
+      "realizados": 3602,
+      "atrasados": 497,
+      "cancelados": 85,
+      "pct_atrasado": 13.48,
+      "pct_cancelado": 2.31,
+      "pct_no_horario": 84.21
+    },
+    {
+      "rota": "SBGR-SBPA",
+      "voos_programados": 3653,
+      "realizados": 3579,
+      "atrasados": 653,
+      "cancelados": 74,
+      "pct_atrasado": 17.88,
+      "pct_cancelado": 2.03,
+      "pct_no_horario": 80.1
+    },
+    {
+      "rota": "SBPA-SBSP",
+      "voos_programados": 3581,
+      "realizados": 3485,
+      "atrasados": 397,
+      "cancelados": 96,
+      "pct_atrasado": 11.09,
+      "pct_cancelado": 2.68,
+      "pct_no_horario": 86.23
+    },
+    {
+      "rota": "SBSP-SBPA",
+      "voos_programados": 3581,
+      "realizados": 3533,
+      "atrasados": 545,
+      "cancelados": 48,
+      "pct_atrasado": 15.22,
+      "pct_cancelado": 1.34,
+      "pct_no_horario": 83.44
+    },
+    {
+      "rota": "SBCT-SBSP",
+      "voos_programados": 3294,
+      "realizados": 3219,
+      "atrasados": 372,
+      "cancelados": 75,
+      "pct_atrasado": 11.29,
+      "pct_cancelado": 2.28,
+      "pct_no_horario": 86.43
+    },
+    {
+      "rota": "SBGR-SBRF",
+      "voos_programados": 3285,
+      "realizados": 3214,
+      "atrasados": 637,
+      "cancelados": 71,
+      "pct_atrasado": 19.39,
+      "pct_cancelado": 2.16,
+      "pct_no_horario": 78.45
+    },
+    {
+      "rota": "SBSP-SBCT",
+      "voos_programados": 3279,
+      "realizados": 3215,
+      "atrasados": 495,
+      "cancelados": 64,
+      "pct_atrasado": 15.1,
+      "pct_cancelado": 1.95,
+      "pct_no_horario": 82.95
+    },
+    {
+      "rota": "SBRF-SBGR",
+      "voos_programados": 3228,
+      "realizados": 3143,
+      "atrasados": 593,
+      "cancelados": 85,
+      "pct_atrasado": 18.37,
+      "pct_cancelado": 2.63,
+      "pct_no_horario": 79.0
+    },
+    {
+      "rota": "SBCF-SBGR",
+      "voos_programados": 3021,
+      "realizados": 2942,
+      "atrasados": 514,
+      "cancelados": 79,
+      "pct_atrasado": 17.01,
+      "pct_cancelado": 2.62,
+      "pct_no_horario": 80.37
+    }
+  ],
+  "hora_dia": {
+    "por_hora": {
+      "0": 19.9,
+      "1": 15.96,
+      "2": 14.6,
+      "3": 10.17,
+      "4": 7.02,
+      "5": 5.7,
+      "6": 6.39,
+      "7": 8.01,
+      "8": 10.57,
+      "9": 11.62,
+      "10": 11.67,
+      "11": 14.23,
+      "12": 15.13,
+      "13": 14.91,
+      "14": 14.83,
+      "15": 16.74,
+      "16": 17.28,
+      "17": 20.17,
+      "18": 19.22,
+      "19": 21.01,
+      "20": 20.9,
+      "21": 21.62,
+      "22": 22.88,
+      "23": 18.87
+    }
+  },
+  "justificativas": {
+    "atraso": [
+      {
+        "justificativa": "CONEXÃO DE AERONAVE",
+        "pct": 19.3
+      },
+      {
+        "justificativa": "CONEXÃO AERONAVE/VOLTA - VOO DE IDA NÃO PENALIZADO AEROPORTO INTERDITADO",
+        "pct": 16.43
+      },
+      {
+        "justificativa": "DEFEITOS DA AERONAVE",
+        "pct": 13.2
+      },
+      {
+        "justificativa": "ATRASOS NÃO ESPECÍFICOS, OUTROS",
+        "pct": 12.91
+      },
+      {
+        "justificativa": "FALHA EQUIPO AUTOMOTIVO E DE ATENDIMENTO DE PAX",
+        "pct": 7.03
+      },
+      {
+        "justificativa": "CONEXÃO AERONAVE/VOLTA - VOO DE IDA NÃO PENALIZADO CONDIÇÕES METEOROLÓGICAS",
+        "pct": 6.46
+      },
+      {
+        "justificativa": "LIBERAÇÃO SERV. TRAFEGO AÉREO/ANTECIPAÇÃO",
+        "pct": 4.74
+      },
+      {
+        "justificativa": "SEGURANÇA/PAX/CARGA/ALARME",
+        "pct": 3.59
+      }
+    ],
+    "cancelamento": [
+      {
+        "justificativa": "CANCELAMENTO POR MOTIVOS TÉCNICOS - OPERACIONAIS",
+        "pct": 52.06
+      },
+      {
+        "justificativa": "CANCELAMENTO - AEROPORTO DESTINO ABAIXO LIMITES",
+        "pct": 20.08
+      },
+      {
+        "justificativa": "FALTA PAX COM PASSAGEM MARCADA - ( APENAS PARA AS LINHAS AÉREAS DOMÉSTICAS REGIONAIS)",
+        "pct": 10.45
+      },
+      {
+        "justificativa": "CANCELAMENTO - AEROPORTO ORIGEM ABAIXO LIMITES",
+        "pct": 9.34
+      },
+      {
+        "justificativa": "CANCELAMENTO - CONEXÃO AERONAVE/VOLTA - VOO DE IDA CANCELADO - CONDIÇÕES METEOROLÓGICAS",
+        "pct": 3.52
+      },
+      {
+        "justificativa": "DEVIDO AEROPORTO DE DESTINO INTERDITADO",
+        "pct": 2.4
+      },
+      {
+        "justificativa": "DEVIDO AEROPORTO DE ORIGEM INTERDITADO",
+        "pct": 1.17
+      },
+      {
+        "justificativa": "AUTORIZADO",
+        "pct": 0.64
+      }
+    ]
+  }
+}
